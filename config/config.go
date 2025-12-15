@@ -1,7 +1,6 @@
 package config
 
 import (
-	"log"
 	"os"
 	"time"
 )
@@ -30,15 +29,6 @@ func GetConfiguration() Configuration {
 		JwtSecret:           getOrDefault("JWT_SECRET", "1234567890"),
 		JwtTTL:              72 * time.Hour,
 	}
-}
-
-//nolint:unused
-func getOrFail(key string) string {
-	env, set := os.LookupEnv(key)
-	if !set || env == "" {
-		log.Fatalf("%s env var is missing", key)
-	}
-	return env
 }
 
 func getOrDefault(key, defaultVal string) string {
